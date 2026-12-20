@@ -1,6 +1,6 @@
 # 🌤️ WeatherFlow
 
-\<p align="center">   \<strong>A Simple Real-Time Weather Application\</strong> \</p>
+**A Simple Real-Time Weather Application**
 
 WeatherFlow is a lightweight weather web application built with **Python and Flask**. It allows users to search for cities around the world and retrieve real-time weather information through the WeatherAPI.
 
@@ -19,26 +19,14 @@ With a clean and simple interface, users can easily explore current weather cond
 
 ## 🛠️ Built With
 
-| Technology | Purpose                           |
-| ---------- | --------------------------------- |
-| Python     | Core programming language         |
-| Flask      | Backend web framework             |
-| Requests   | HTTP requests and API integration |
-| HTML5      | Web page structure                |
-| CSS3       | User interface styling            |
-| WeatherAPI | Real-time weather data            |
-
-## 📸 Application Overview
-
-WeatherFlow provides a straightforward interface where users can enter a city name and instantly retrieve its current weather information.
-
-The results include:
-
-- Country and region
-- City name
-- Current temperature
-- Feels-like temperature
-- Weather condition and icon
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Flask | Backend web framework |
+| Requests | HTTP requests and API integration |
+| HTML5 | Web page structure |
+| CSS3 | User interface styling |
+| WeatherAPI | Real-time weather data |
 
 ## 📂 Project Structure
 
@@ -99,15 +87,28 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 6. Configure your API key
+### 6. Configure your WeatherAPI Key
 
-WeatherFlow uses [WeatherAPI](https://www.weatherapi.com/) to retrieve weather information.
+WeatherFlow uses [WeatherAPI](https://www.weatherapi.com/) to retrieve real-time weather information.
 
-- Create an account on WeatherAPI.
-- Get your API key.
-- Add your API key to the application configuration.
+To get started:
 
-**Note:** Keep your API key private and never commit real credentials to a public repository.
+1. Visit [WeatherAPI](https://www.weatherapi.com/) and create an account.
+2. Get your personal API key.
+3. Open `app.py`.
+4. Find the following line:
+
+```python
+params = {"key": "WRITE YOUR API HERE", "q": city}
+```
+
+5. Replace `WRITE YOUR API HERE` with your own API key:
+
+```python
+params = {"key": "YOUR_ACTUAL_API_KEY", "q": city}
+```
+
+**Important:** Never upload your actual API key to a public GitHub repository.
 
 ### 7. Run the application
 
@@ -129,15 +130,13 @@ WeatherFlow uses the WeatherAPI Current Weather endpoint:
 
 The application sends a city query to the API and processes the returned JSON response to extract relevant weather information.
 
-Learn more: [WeatherAPI Documentation](https://www.weatherapi.com/docs/)
+Documentation: [WeatherAPI Docs](https://www.weatherapi.com/docs/)
 
 ## 🚀 Future Improvements
 
-Some ideas for future development:
-
 - Add multi-day weather forecasts.
 - Improve responsive design for mobile devices.
-- Add support for more languages.
+- Add support for multiple languages.
 - Display additional weather metrics.
 - Improve error handling and API request management.
 
@@ -150,6 +149,6 @@ Some ideas for future development:
 
 ---
 
-\<p align="center">
-&#x20; Made with ❤️ using Python and Flask
-\</p>
+<p align="center">
+  Made with ❤️ using Python and Flask
+</p>
