@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Weathery</title>
+</head>
+<body>
+    <h1>Weather<span>Flow.</span></h1>
+    <p>Discover the weather around the world.</p>
+    <form action="/" method="post">
+    <input 
+        type="text" 
+        name="city" 
+        placeholder="Example: Tehran"
+        required
+        pattern="[A-Za-z ]+"
+        title="Please enter English letters only"
+        autocomplete="off"
+        >
+        <button type="submit">Search</button>
+        {% if error %}
+            <p>{{error}}</p>
+        {% endif %}
+        </form>
+    {% if weather%}
+    <table border= 1 >
+        <tr>
+            <th>Country</th>
+            <th>Region</th>
+            <th>City</th>
+            <th>Temprature</th>
+            <th>FeelsLike</th>
+            <th>Condition</th>
+        </tr>
+        <tr>
+            <td>{{weather["country"]}}</td>
+            <td>{{weather["region"]}}</td>
+            <td>{{weather["city"]}}</td>
+            <td>{{weather["temp"]}}</td>
+            <td>{{weather["feelslike"]}}</td>
+            <td>{{weather["condition"]}}</td>
+        </tr>
+    </table>
+    <img src="{{weather['icon']}}" alt="icon">
+    {% endif %}
+</body>
+</html>

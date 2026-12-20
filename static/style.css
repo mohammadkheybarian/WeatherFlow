@@ -1,0 +1,337 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d1b;
+    --card: rgba(22, 32, 57, 0.72);
+    --primary: #67e8f9;
+    --secondary: #818cf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.18);
+    --glass: rgba(22, 32, 57, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    gap: 12px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 15% 20%, #172554 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #312e81 0, transparent 35%),
+        var(--bg);
+
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background effects */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background: #06b6d4;
+    top: 5%;
+    left: 5%;
+}
+
+body::after {
+    background: #6366f1;
+    bottom: 5%;
+    right: 5%;
+}
+
+/* Heading */
+
+h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    margin-bottom: 4px;
+    animation: appear 0.7s ease;
+}
+
+h1 span {
+    color: var(--primary);
+    text-shadow: 0 0 25px rgba(103, 232, 249, 0.25);
+}
+
+/* Subtitle */
+
+body > p {
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+    animation: appear 0.8s ease;
+}
+
+/* Search form */
+
+form {
+    width: min(100%, 520px);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    animation: appear 0.8s ease;
+}
+
+/* Input */
+
+input[type="text"] {
+    width: 100%;
+    padding: 17px 20px;
+
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+
+    background: rgba(8, 13, 27, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.1);
+    background: rgba(8, 13, 27, 0.95);
+}
+
+/* Search button */
+
+button {
+    width: 100%;
+    padding: 16px;
+
+    color: #080d1b;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+
+    background: linear-gradient(
+        110deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    box-shadow: 0 8px 25px rgba(103, 232, 249, 0.16);
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(103, 232, 249, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Error message */
+
+form p {
+    color: #fb7185;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    animation: appear 0.3s ease;
+}
+
+/* Weather table */
+
+table {
+    width: min(100%, 720px);
+    margin-top: 20px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+    animation: appear 0.7s ease;
+}
+
+th,
+td {
+    padding: 20px 22px;
+    text-align: center;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+th {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    background: rgba(103, 232, 249, 0.06);
+}
+
+td {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:not(:first-child):hover {
+    background: rgba(103, 232, 249, 0.05);
+    transition: background 0.25s ease;
+}
+
+/* Weather icon */
+
+body > img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+
+    margin-top: 12px;
+    padding: 10px;
+
+    background: rgba(103, 232, 249, 0.06);
+    border: 1px solid rgba(103, 232, 249, 0.12);
+    border-radius: 24px;
+
+    filter: drop-shadow(0 0 15px rgba(103, 232, 249, 0.2));
+
+    animation: iconAppear 0.8s ease;
+    transition: transform 0.3s ease;
+}
+
+body > img:hover {
+    transform: scale(1.08) rotate(4deg);
+}
+
+/* Animations */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes iconAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 30px 12px;
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    body > p {
+        font-size: 12px;
+        text-align: center;
+        margin-bottom: 18px;
+    }
+
+    form {
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+
+    table {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    th,
+    td {
+        padding: 14px 6px;
+        font-size: 10px;
+    }
+
+    th {
+        letter-spacing: 0.3px;
+    }
+
+    body > img {
+        width: 85px;
+        height: 85px;
+    }
+}
