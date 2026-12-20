@@ -108,8 +108,6 @@ params = {"key": "WRITE YOUR API HERE", "q": city}
 params = {"key": "YOUR_ACTUAL_API_KEY", "q": city}
 ```
 
-**Important:** Never upload your actual API key to a public GitHub repository.
-
 ### 7. Run the application
 
 ```bash
